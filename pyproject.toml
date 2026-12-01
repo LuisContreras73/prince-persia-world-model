@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "popwm"
+version = "0.1.0"
+description = "World model de Prince of Persia: agentes de datos, entrenamiento y jugador neuronal"
+requires-python = ">=3.10"
+# sdlpop-recorder (paquete del curso) se instala aparte: pip install -e ./sdlpop-recorder
+dependencies = ["numpy>=1.24", "h5py>=3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+qc = ["pillow>=10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

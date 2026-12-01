@@ -1,0 +1,62 @@
+diff --git a/src/recorder.c b/src/recorder.c
+index ee31640..4e4506b 100644
+--- a/src/recorder.c
++++ b/src/recorder.c
+@@ -18,6 +18,8 @@ static FILE *frames;
+ static unsigned int step_number;
+ static int buttons;
+ static int dt_ticks;
++static int world; // popwm: con --world se emite el estado del mundo antes de cada cuadro
++static int death_tail, death_steps; // popwm: con --death-tail=N se graban N pasos tras morir
+ 
+ void recorder_init(void) {
+ 	if (!check_param("--recorder")) return;
+@@ -29,6 +31,9 @@ void recorder_init(void) {
+ #endif
+ 	frames = rec_fdopen(fd, "wb");
+ 	if (!frames) exit(2);
++	world = check_param("--world") != NULL;
++	const char* tail = check_param("--death-tail=");
++	if (tail) death_tail = atoi(tail + strlen("--death-tail="));
+ }
+ 
+ int recorder_active(void) {
+@@ -54,6 +59,27 @@ void recorder_apply_action(void) {
+ 	control_shift = (buttons & 16) ? CONTROL_HELD : CONTROL_RELEASED;
+ }
+ 
++static void recorder_world(void) {
++	// popwm: línea POPW con espada, vida máxima, guardia, reloj y las baldosas vivas del nivel
++	// (level.fg, level.bg y level.guards_tile en hexadecimal: rejas, baldosas sueltas, pociones, espada).
++	static const char hex[] = "0123456789abcdef";
++	static char buf[2 * (720 + 720 + 24) + 1];
++	const byte* parts[3] = {level.fg, level.bg, level.guards_tile};
++	const int sizes[3] = {720, 720, 24};
++	int k = 0;
++	for (int p = 0; p < 3; ++p) {
++		for (int i = 0; i < sizes[p]; ++i) {
++			buf[k++] = hex[parts[p][i] >> 4];
++			buf[k++] = hex[parts[p][i] & 15];
++		}
++	}
++	buf[k] = 0;
++	if (fprintf(frames, "POPW %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %s\n",
++	            have_sword, hitp_max, guardhp_curr, guardhp_max, Guard.room, Guard.x, Guard.y,
++	            Guard.direction, Guard.alive, Guard.frame, Guard.sword, Guard.charid, rem_min, rem_tick,
++	            Kid.alive, buf) < 0) exit(2);
++}
++
+ void recorder_frame(void) {
+ 	// One post-render observation, including the native HUD, per simulation step.
+ 	static unsigned char rgb[320 * 200 * 3];
+@@ -69,7 +95,10 @@ void recorder_frame(void) {
+ 	else if (next_level != current_level) end = "level_complete";
+ 	else if (hitp_curr == 0 || Kid.alive >= 0) end = "death";
+ 	else if (rem_min == 0 && current_level < 13) end = "time_expired";
++	// popwm: cola de muerte (animación) antes de declarar el fin del episodio
++	if (death_tail > 0 && strcmp(end, "death") == 0 && death_steps++ < death_tail) end = "playing";
+ 
++	if (world) recorder_world();
+ 	if (fprintf(frames, "POP1 %u %d %d %d %s %d %d %d %d %d %d %d %d\n",
+ 	            step_number, buttons, dt_ticks, recorder_period(), end, current_level, Kid.room,
+ 	            Kid.x, Kid.y, Kid.direction, hitp_curr, Kid.frame, Kid.sword) < 0 ||
