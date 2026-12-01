@@ -25,7 +25,7 @@ def test_parse_world_line():
 
 
 def test_vector_holds_unsigned_word_values():
-    """Regresión 30-11: al recoger la espada el motor hace have_sword = -1 (seg006.c:1860), que en un word es
+    """Regresión: al recoger la espada el motor hace have_sword = -1 (seg006.c:1860), que en un word es
     65535. Con int16 cada episodio de RECOGER LA ESPADA chocaba y se perdía. Los campos guardhp_* también son word."""
     w = World.parse("POPW 65535 3 65535 65535 3 120 118 0 -1 15 2 2 59 700 -1 " + "00" * TILE_BYTES)
     v = w.vector()

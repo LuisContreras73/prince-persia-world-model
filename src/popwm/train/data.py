@@ -6,7 +6,7 @@ grabada), comprueba el md5 de la parte grabada contra el registro y corta ventan
 L cuadros de contexto, las K teclas previas y el cuadro objetivo. El bloque 1 midió 8 674 cuadros/s con 8
 procesos en el nodo GPU, 34× lo que consume el ViT L.
 
-Mezcla (diseño § 5.7): grupo «natural» 75 %, «dirigido» (currículo de combate, exp_F/dirigido) 20 % y
+Mezcla: grupo «natural» 75 %, «dirigido» (currículo de combate) 20 % y
 «genetico» (trayectorias del agente genético hasta la espada) 5 %; dentro de cada grupo, peso ∝ pasos grabados, y las muertes pesan la mitad. Validación: en
 cada (dataset, carpeta) con dos o más trabajos, el trabajo de nombre mayor entero.
 """

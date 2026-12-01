@@ -52,7 +52,7 @@ def test_room_strategy_favors_rooms_with_few_cells():
 
 
 def test_cells_that_keep_dying_fast_are_chosen_less():
-    """Experimento 30-11: la estrategia 'sala' perdió por elegir salas mortales (guardia, pinchos, caída)."""
+    """La estrategia 'sala' perdió por elegir salas mortales (guardia, pinchos, caída)."""
     arc = Archive()
     arc.add(A, np.zeros(1, np.uint8))
     arc.add(B, np.zeros(1, np.uint8))

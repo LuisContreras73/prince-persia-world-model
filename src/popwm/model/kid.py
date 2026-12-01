@@ -3,7 +3,7 @@
 Sirve para pesar más la pérdida alrededor del príncipe (≈ 1 % del cuadro) aunque esté quieto
 (popwm.model.flow.KID_WEIGHT, opción --peso-principe del entrenamiento).
 
-Correspondencia motor → píxeles, MEDIDA el 30-11 en el nivel 1: 29 617 cuadros de 36 episodios re-simulados
+Correspondencia motor → píxeles, medida en el nivel 1: 29 617 cuadros de 36 episodios re-simulados
 (exp_C/E/F), con el príncipe entero a la vista y sin guardia en la sala; el príncipe se localiza por sus
 colores propios (ropa crema, piel, pelo), que no aparecen en el fondo, las antorchas ni el HUD.
 - Horizontal: el sprite se ancla en su borde DELANTERO, en

@@ -1,6 +1,6 @@
 """Capa 3: perfiles de jugador = mezcla de conductas + parámetros de pulso.
 
-Los pesos siguen la tabla de experimentos/datos_y_agentes.md. Son valores iniciales: se recalibran con
+Los pesos son valores iniciales: se recalibran con
 las grabaciones humanas (pulso) y con las métricas de cobertura del control de calidad.
 """
 from __future__ import annotations

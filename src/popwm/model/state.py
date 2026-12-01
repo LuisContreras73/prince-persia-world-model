@@ -1,9 +1,9 @@
-"""Estado del mundo compacto del nivel (diseño § 5.4): lo que el modelo debe recordar aunque no lo vea.
+"""Estado del mundo compacto del nivel: lo que el modelo debe recordar aunque no lo vea.
 
 Variables discretas, sacadas del estado del motor `--world` (baldosas, `have_sword`, vida máxima, guardia
 activo) y del estado del grabador del curso (sala, vida). Las rejas y las sueltas usan el VALOR CRUDO del
 motor: así su dinámica es determinista (abrir, esperar, cerrar; temblar y caer) y la cabeza puede seguirla
-fuera de pantalla; con cubetas, el argmax las dejaba congeladas (auditoría de escenarios, 30-11).
+fuera de pantalla; con cubetas, el argmax las dejaba congeladas.
   espada          2 clases   tiene la espada (have_sword ≠ 0; el motor pone −1 = 65535 al recogerla)
   reja:S:F:C    256 clases   valor bg crudo de cada reja (0 = cerrada … 188 = abierta, 255 = siempre abierta)
   salida        256 clases   valor bg crudo de la puerta de salida

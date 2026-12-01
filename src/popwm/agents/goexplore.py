@@ -24,7 +24,7 @@ from popwm.data.recorder import PrefixError, PrefixRecorder
 def guard_goal_bonus(links: dict, guard_rooms: set, base: float = 2.0, horizon: int = 6):
     """Bono de selección hacia los guardias para celdas CON espada (celdas de mundo: cell[5] = tiene espada).
 
-    Experimento E (30-11): con espada nunca se volvió a las salas de los guardias, así que el dataset no tenía
+    Con espada nunca se volvió a las salas de los guardias, así que el dataset no tenía
     combates armados (punto «Guardias» de la rúbrica). El bono es base^(horizon − distancia), con la distancia
     en el grafo de salas (búsqueda en anchura sin dirección desde las salas con guardia): la sala del guardia
     ×64, a 1 sala ×32, a 3 salas ×8. Sin espada, o sin mundo en la celda, el bono es 1.
@@ -109,7 +109,7 @@ class Archive:
         'sala':  primero la sala ∝ 1/√(veces elegida la sala + 1), luego la celda dentro de ella. Empuja hacia
                  la frontera: una sala nueva compite de igual a igual con las ya exploradas.
         En ambas, el peso de la celda se multiplica por (1 − 0,8 · tasa de muertes rápidas): el experimento
-        del 30-11 mostró que sin esto se pierde el tiempo en salas mortales (guardia sin espada, pinchos).
+        mostró que sin esto se pierde el tiempo en salas mortales (guardia sin espada, pinchos).
         """
         if strategy not in ("celda", "sala"):
             raise ValueError(f"Estrategia desconocida: {strategy}")

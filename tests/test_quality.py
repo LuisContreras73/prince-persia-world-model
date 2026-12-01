@@ -91,7 +91,7 @@ def test_alert_on_idle_heavy_dataset(tmp_path, engine):
 
 @pytest.mark.motor
 def test_alert_on_generator_errors(tmp_path, engine):
-    """Lección del 30-11: la tolerancia a errores del generador ocultó un AttributeError; la calidad debe avisar."""
+    """La tolerancia a errores del generador ocultó un AttributeError; la calidad debe avisar."""
     with PrefixRecorder(tmp_path, "g", engine=engine, level=1, seed=1, max_steps=20) as rec:
         while rec.end_reason is None:
             rec.step(("right",))

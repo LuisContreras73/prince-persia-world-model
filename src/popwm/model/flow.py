@@ -1,14 +1,14 @@
 """Objetivo de entrenamiento y muestreo: flow matching con predicción x (JiT, Dreamer 4).
 
-Convención (papers/01 § 4): x_τ = τ·x + (1−τ)·ε, con τ = 1 el dato limpio. La red predice x̂ y la
+Convención: x_τ = τ·x + (1−τ)·ε, con τ = 1 el dato limpio. La red predice x̂ y la
 velocidad se recupera como v̂ = (x̂ − x_τ)/(1−τ). La pérdida es la «pérdida v» de JiT, es decir el error
 de x̂ dividido por (1−τ), con un recorte en 0,05 para que τ → 1 no explote.
 
 Además:
-- Ruido en el contexto (GameNGen, diseño § 5.3): al entrenar, cada muestra lleva una cubeta k de 0 a 9
+- Ruido en el contexto (GameNGen): al entrenar, cada muestra lleva una cubeta k de 0 a 9
   y su contexto recibe ruido gaussiano de nivel 0,7·k/9. En inferencia se usa una corrupción fija
   pequeña (cubeta 1).
-- CAER-lite (diseño § 5.2): solo cambia el 0,47 % de los píxeles por paso; los que cambian (con un
+- CAER-lite: solo cambia el 0,47 % de los píxeles por paso; los que cambian (con un
   borde de 1 px) pesan 1 + λ y la franja del HUD (filas 192–199) pesa ×4.
 - Peso del príncipe (opcional, `kid_box` en el lote): ×KID_WEIGHT en una caja alrededor del príncipe
   (≈ 1 % del cuadro), para que se aprenda también cuando está quieto y no se disuelva en el rollout.
@@ -31,7 +31,7 @@ CTX_NOISE_MAX = 0.7
 BUCKETS = 10
 INFER_BUCKET = 1
 TAU_CLIP = 0.05
-CAER_LAMBDA = 16.0  # 30-11: 4 → 16; con 4, el príncipe (≈ 1 % del cuadro) se disolvía en el rollout
+CAER_LAMBDA = 16.0  # con λ = 4 el príncipe (≈ 1 % del cuadro) se disolvía en el rollout
 HUD_ROWS = (192, 200)
 HUD_WEIGHT = 4.0
 KID_WEIGHT = 8.0  # opcional (--peso-principe): ×8 en la caja del príncipe (popwm.model.kid), aunque esté quieto

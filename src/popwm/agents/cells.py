@@ -30,7 +30,7 @@ def cell_of(state: State, world=None, gates=()) -> Cell:
     """(nivel, sala, fila, columna, espada desenvainada) y, si se pasa el mundo, (tiene espada, rejas abiertas).
 
     Sin el mundo, «reja abierta» y «reja cerrada» son la misma celda, y Go-Explore descarta el camino que
-    abrió la reja por ser más largo (experimento del 30-11). Con el mundo se conservan como celdas distintas.
+    abrió la reja por ser más largo. Con el mundo se conservan como celdas distintas.
     """
     row = int(np.digitize(state.y, FLOOR_EDGES))
     col = int(np.clip((state.x - X0) // TILE_W, 0, COLUMNS - 1))

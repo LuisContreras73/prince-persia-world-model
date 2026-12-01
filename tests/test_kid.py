@@ -8,12 +8,12 @@ import pytest
 from popwm.model.kid import BOX_H, BOX_W, kid_box
 
 # Colores propios del príncipe en el nivel 1 (paleta del calabozo): ropa crema, piel, pelo y sombras.
-# Ninguno aparece en el fondo, las antorchas ni el HUD (medido el 30-11 en 171 cuadros guionados).
+# Ninguno aparece en el fondo, las antorchas ni el HUD (medido en 171 cuadros guionados).
 KID_COLORS = np.array([(120, 92, 56), (136, 84, 76), (176, 112, 96), (184, 144, 0), (216, 184, 160),
                        (220, 128, 108), (252, 252, 216), (168, 144, 124)], np.uint8)
 
-# (aux, caja medida de los píxeles del príncipe: y0, y1, x0, x1 inclusivos), de episodios re-simulados de
-# exp_C/E/F (30-11), sin guardia en la sala y con el príncipe entero a la vista.
+# (aux, caja medida de los píxeles del príncipe: y0, y1, x0, x1 inclusivos), de episodios re-simulados
+# de prueba, sin guardia en la sala y con el príncipe entero a la vista.
 MEASURED = [
     ((1, 15, 82, 181, -1, 1, 15, 0), (141, 181, 56, 65)),  # de pie, mira a la izquierda
     ((1, 23, 168, 118, 0, 1, 15, 0), (78, 118, 240, 249)),  # de pie, mira a la derecha

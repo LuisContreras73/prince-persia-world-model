@@ -67,8 +67,8 @@ def carry_adam(opt, old: dict, net) -> int:
     """Copia los momentos de Adam de un checkpoint de partida a los parámetros de la MISMA forma y posición.
 
     Sin esto, el ajuste desde otro modelo arranca con Adam vacío: en los primeros pasos cada peso se mueve
-    ~lr en la dirección del signo del gradiente, todos a la vez, y el modelo se desarma (humo del 01-12: de
-    27 a 16,5 dB en 8 min). El orden de los parámetros es el de registro, y las capas nuevas van al final;
+    ~lr en la dirección del signo del gradiente, todos a la vez, y el modelo se desarma (medido: de 27 a
+    16,5 dB de PSNR en 8 min). El orden de los parámetros es el de registro, y las capas nuevas van al final;
     las de otra forma (estado ampliado) quedan con Adam vacío. Devuelve cuántos parámetros se copiaron."""
     params = list(net.parameters())
     new = opt.state_dict()
